@@ -26,32 +26,39 @@ $(BUILD_RELEASE)/Makefile:
 # --- Build targets ---
 
 .PHONY: debug-standalone debug-au release-standalone release-au \
-        debug release all clean clean-debug clean-release
+        debug release all clean clean-debug clean-release \
+	open-debug-standalone ods open-release-standalone ors
 
-debug-standalone: $(BUILD_DEBUG)/Makefile
+debug-standalone ds: $(BUILD_DEBUG)/Makefile
 	cmake --build $(BUILD_DEBUG) --target $(PROJECT)_Standalone
 
-debug-au: $(BUILD_DEBUG)/Makefile
+open-debug-standalone ods:
+	open build/debug/RipplerX_artefacts/Debug/Standalone/RipplerX.app
+
+debug-au dau: $(BUILD_DEBUG)/Makefile
 	cmake --build $(BUILD_DEBUG) --target $(PROJECT)_AU
 
-debug: $(BUILD_DEBUG)/Makefile
+debug d: $(BUILD_DEBUG)/Makefile
 	cmake --build $(BUILD_DEBUG)
 
-release-standalone: $(BUILD_RELEASE)/Makefile
+release-standalone rs: $(BUILD_RELEASE)/Makefile
 	cmake --build $(BUILD_RELEASE) --target $(PROJECT)_Standalone
 
-release-au: $(BUILD_RELEASE)/Makefile
+open-release-standalone ors:
+	open build/release/RipplerX_artefacts/Release/Standalone/RipplerX.app
+
+release-au rau: $(BUILD_RELEASE)/Makefile
 	cmake --build $(BUILD_RELEASE) --target $(PROJECT)_AU
 
-release: $(BUILD_RELEASE)/Makefile
+release r: $(BUILD_RELEASE)/Makefile
 	cmake --build $(BUILD_RELEASE)
 
 all: release
 
-clean-debug:
+clean-debug cd:
 	rm -rf $(BUILD_DEBUG)
 
-clean-release:
+clean-release cr:
 	rm -rf $(BUILD_RELEASE)
 
-clean: clean-debug clean-release
+clean c: clean-debug clean-release
