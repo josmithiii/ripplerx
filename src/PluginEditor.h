@@ -21,7 +21,7 @@ using namespace globals;
 //==============================================================================
 /**
 */
-class RipplerXAudioProcessorEditor : public juce::AudioProcessorEditor, private juce::AudioProcessorValueTreeState::Listener
+class RipplerXAudioProcessorEditor : public juce::AudioProcessorEditor, private juce::AudioProcessorValueTreeState::Listener, private juce::Timer
 {
 public:
     RipplerXAudioProcessorEditor (RipplerXAudioProcessor&);
@@ -29,6 +29,7 @@ public:
 
     //==============================================================================
     void parameterChanged (const juce::String& parameterID, float newValue) override;
+    void timerCallback() override;
     void toggleUIComponents ();
     void loadTheme();
     void paint (juce::Graphics&) override;
@@ -43,6 +44,7 @@ public:
 private:
     RipplerXAudioProcessor& audioProcessor;
     CustomLookAndFeel* customLookAndFeel = nullptr;
+    int lastDisplayedProgram = -1;
 
     Label noiseLabel;
     Label envelopeLabel;

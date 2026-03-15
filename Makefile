@@ -32,7 +32,7 @@ $(BUILD_RELEASE)/Makefile:
 debug-standalone ds: $(BUILD_DEBUG)/Makefile
 	cmake --build $(BUILD_DEBUG) --target $(PROJECT)_Standalone
 
-open-debug-standalone ods:
+debug-standalone-open dso: debug-standalone
 	open build/debug/RipplerX_artefacts/Debug/Standalone/RipplerX.app
 
 debug-au dau: $(BUILD_DEBUG)/Makefile
@@ -44,7 +44,7 @@ debug d: $(BUILD_DEBUG)/Makefile
 release-standalone rs: $(BUILD_RELEASE)/Makefile
 	cmake --build $(BUILD_RELEASE) --target $(PROJECT)_Standalone
 
-open-release-standalone ors:
+release-standalone rso: release-standalone
 	open build/release/RipplerX_artefacts/Release/Standalone/RipplerX.app
 
 release-au rau: $(BUILD_RELEASE)/Makefile

@@ -703,6 +703,11 @@ void RipplerXAudioProcessor::processBlockByType (AudioBuffer<FloatType>& buffer,
             clearVoices();
         else if (message.isAllSoundOff())
             clearVoices();
+        else if (message.isProgramChange()) {
+            int program = message.getProgramChangeNumber();
+            if (program < getNumPrograms())
+                setCurrentProgram(program);
+        }
         else if (message.isPitchWheel())
             midi.push_back({
                 metadata.samplePosition,

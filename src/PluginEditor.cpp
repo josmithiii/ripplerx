@@ -708,10 +708,12 @@ RipplerXAudioProcessorEditor::RipplerXAudioProcessorEditor(RipplerXAudioProcesso
 
     toggleUIComponents();
     loadTheme();
+    startTimerHz(15);
 }
 
 RipplerXAudioProcessorEditor::~RipplerXAudioProcessorEditor()
 {
+    stopTimer();
     setLookAndFeel(nullptr);
     delete customLookAndFeel;
     audioProcessor.params.removeParameterListener("couple", this);
@@ -722,7 +724,17 @@ RipplerXAudioProcessorEditor::~RipplerXAudioProcessorEditor()
     audioProcessor.params.removeParameterListener("mallet_type", this);
 }
 
-void RipplerXAudioProcessorEditor::parameterChanged (const juce::String& parameterID, float newValue) 
+void RipplerXAudioProcessorEditor::timerCallback()
+{
+    int program = audioProcessor.currentProgram;
+    if (program != lastDisplayedProgram) {
+        lastDisplayedProgram = program;
+        if (program > -1)
+            presetMenu.setSelectedId(program + 1, NotificationType::dontSendNotification);
+    }
+}
+
+void RipplerXAudioProcessorEditor::parameterChanged (const juce::String& parameterID, float newValue)
 {
     (void)parameterID;
     (void)newValue;
